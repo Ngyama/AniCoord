@@ -1,0 +1,24 @@
+score_reliability:
+  w_internal_analytical: 0.35
+  w_internal_emotional: 0.20
+  w_external_analytical: 0.15
+  w_specificity: 0.15
+  w_reasoning: 0.15
+  w_external_emotional_neg: 0.25
+  w_identity_neg: 0.15
+  normalize:
+    method: linear_clip_0_100
+    raw_min: -0.4
+    raw_max: 0.85
+
+quadrant_thresholds:
+  axis: 0.2
+  confidence_unclear: 0.5
+
+crawler:
+  user_agent: "BangumiReviewAnalyzer/0.1 contact: local-research"
+  timeout: 20
+  # 5 retries with backoffs 2/4/8/16/32s absorbs Bangumi peak-time 502/503.
+  max_retries: 5
+  sleep_min: 2
+  sleep_max: 5
